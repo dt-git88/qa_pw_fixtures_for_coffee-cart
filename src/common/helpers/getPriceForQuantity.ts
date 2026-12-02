@@ -9,6 +9,9 @@ export function priceFormatStr(unitPrice: number): string {
   return `$${unitPrice.toFixed(2)}`;
 }
 
-export function totalPriceFormatStr(totalPrice: number): string {
-  return `Total: ${priceFormatStr(totalPrice)}`;
+export function totalPriceFormatStr(
+  unitsNumber: number,
+  unitPrice: number,
+): string {
+  return `Total: ${priceFormatStr(unitsNumber * unitPrice)}`;
 }

@@ -11,6 +11,8 @@ test('Assert cart updated correctly after clicking plus for drinks', async ({
 }) => {
   const twoEspressoPrice = COFFEE_PRICES.espresso * 2;
   const twoCappuccinoPrice = COFFEE_PRICES.cappuccino * 2;
+  const espressoAndCappuccinoPrice =
+    COFFEE_PRICES.espresso + COFFEE_PRICES.cappuccino;
 
   await menuPage.open();
   await menuPage.clickCappucinoCup();
@@ -42,6 +44,6 @@ test('Assert cart updated correctly after clicking plus for drinks', async ({
   );
 
   await cartPage.assertTotalCheckoutContainsValue(
-    totalPriceFormatStr(twoEspressoPrice + twoCappuccinoPrice),
+    totalPriceFormatStr(2, espressoAndCappuccinoPrice),
   );
 });
