@@ -1,12 +1,16 @@
-import { test } from '@playwright/test';
-import { MenuPage } from '../../src/pages/MenuPage';
-import { CartPage } from '../../src/pages/CartPage';
+import { test } from '../fixtures/fixtures';
+import { COFFEE_PRICES } from '../../src/constants';
+import {
+  priceFormatStr,
+  totalPriceFormatStr,
+} from '../../src/common/helpers/getPriceForQuantity';
 
 test('Assert cart updated correctly after clicking plus for drinks', async ({
-  page,
+  menuPage,
+  cartPage,
 }) => {
-  const menuPage = new MenuPage(page);
-  const cartPage = new CartPage(page);
+  const twoEspressoPrice = COFFEE_PRICES.espresso * 2;
+  const twoCappuccinoPrice = COFFEE_PRICES.cappuccino * 2;
 
   await menuPage.open();
   await menuPage.clickCappucinoCup();
@@ -15,17 +19,29 @@ test('Assert cart updated correctly after clicking plus for drinks', async ({
   await menuPage.clickCartLink();
   await cartPage.waitForLoading();
 
-  await cartPage.assertEspressoTotalCostContainsCorrectText('$10.00');
+  await cartPage.assertEspressoTotalCostContainsCorrectText(
+    priceFormatStr(COFFEE_PRICES.espresso),
+  );
 
   await cartPage.clickAddOneEspressoButton();
 
-  await cartPage.assertEspressoTotalCostContainsCorrectText('$20.00');
-  await cartPage.assertCappuccinoTotalCostContainsCorrectText('$19.00');
+  await cartPage.assertEspressoTotalCostContainsCorrectText(
+    priceFormatStr(twoEspressoPrice),
+  );
+  await cartPage.assertCappuccinoTotalCostContainsCorrectText(
+    priceFormatStr(COFFEE_PRICES.cappuccino),
+  );
 
   await cartPage.clickAddOneCappuccinoButton();
 
-  await cartPage.assertCappuccinoTotalCostContainsCorrectText('$38.00');
-  await cartPage.assertEspressoTotalCostContainsCorrectText('20.00');
+  await cartPage.assertCappuccinoTotalCostContainsCorrectText(
+    priceFormatStr(twoCappuccinoPrice),
+  );
+  await cartPage.assertEspressoTotalCostContainsCorrectText(
+    priceFormatStr(twoEspressoPrice),
+  );
 
-  await cartPage.assertTotalCheckoutContainsValue('$58.00');
+  await cartPage.assertTotalCheckoutContainsValue(
+    totalPriceFormatStr(twoEspressoPrice + twoCappuccinoPrice),
+  );
 });
